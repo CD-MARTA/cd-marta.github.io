@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0b2530">
+  <meta name="description" content="Call for Papers for CD-MARTA 2027: Computational Dance and Movement Analysis: Research, Technologies, and Applications — a workshop at IEEE FG 2027 in Marrakesh, Morocco.">
+  <title>Call for Papers | CD-MARTA 2027</title>
+  <style>
+    :root {
+      --ink: #102a36;
+      --muted: #576974;
+      --forest: #126b71;
+      --forest-deep: #0b424b;
+      --light-teal: #e9f5f3;
+      --paper: #fbfaf7;
+      --line: #d8e3e2;
+      --white: #fff;
+      --orange: #da9157;
+      --shadow: 0 13px 38px rgba(12,43,50,.07);
+      --wrap: 1130px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    a { color: var(--forest); text-underline-offset: 3px; }
+    a:hover { color: var(--forest-deep); }
+    a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; border-radius: 2px; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 26px; }
+    .skip { position: absolute; left: 15px; top: -70px; padding: 10px 18px; z-index: 100; background: #fff; }
+    .skip:focus { top: 8px; }
+    header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid #ffffff24; background: #0b2530f2; backdrop-filter: blur(14px); }
+    .head-inner { display: flex; align-items: center; justify-content: space-between; gap: 26px; min-height: 74px; }
+    .wordmark { color: #fff; text-decoration: none; font-size: 1.14rem; font-weight: 800; letter-spacing: .08em; white-space: nowrap; }
+    .wordmark small { font-weight: 500; opacity: .7; letter-spacing: .04em; }
+    .nav { display: flex; gap: 25px; flex-wrap: wrap; }
+    .nav a { color: #e3eeef; text-decoration: none; font-size: .86rem; font-weight: 600; }
+    .nav a:hover { color: #9bdfd6; }
+    .hero { color: white; overflow: hidden; background: radial-gradient(ellipse at 90% 12%, #27797a 0%, transparent 38%), linear-gradient(125deg, #0b2530, #124751 70%, #0b333c); }
+    .hero-inner { position: relative; padding: 89px 0 91px; }
+    .motion { position: absolute; width: 470px; height: 400px; right: -100px; top: 12px; pointer-events: none; opacity: .46; }
+    .kicker { margin: 0 0 17px; display: inline-flex; gap: 9px; align-items: center; font-size: .8rem; font-weight: 700; letter-spacing: .16em; color: #a5e3de; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 760px; margin-bottom: 13px; font-size: clamp(3.45rem, 8vw, 6.4rem); line-height: 1.01; font-weight: 800; letter-spacing: -.055em; }
+    .subtitle { max-width: 740px; font-size: clamp(1.21rem, 2.35vw, 1.82rem); line-height: 1.36; letter-spacing: -.017em; font-weight: 500; margin: 0 0 17px; }
+    .hero-desc { color: #c8e3e2; max-width: 710px; margin: 0 0 30px; font-size: 1.025rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .chip { padding: 7px 12px; border-radius: 999px; border: 1px solid #ffffff40; color: #edf8f7; font-size: .85rem; background: #ffffff0d; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; text-decoration: none; padding: 12px 20px; border-radius: 8px; font-weight: 700; font-size: .92rem; transition: transform .15s, background .15s; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-main { background: #bcece4; color: #092f33; }
+    .btn-main:hover { background: white; color: #092f33; }
+    .btn-outline { border: 1px solid #8ebebd; color: white; }
+    .btn-outline:hover { background: #ffffff1b; color: white; }
+    .notice-band { background: #eaf4f1; border-bottom: 1px solid var(--line); }
+    .notice-band .wrap { padding-top: 15px; padding-bottom: 15px; font-size: .9rem; color: #315b60; }
+    .layout { display: grid; grid-template-columns: minmax(0,1fr) 266px; gap: 58px; padding-top: 68px; padding-bottom: 88px; align-items: start; }
+    main { min-width: 0; }
+    section { margin-bottom: 59px; }
+    h2 { font-size: clamp(1.65rem, 3vw, 2.12rem); line-height: 1.2; letter-spacing: -.028em; margin-bottom: 20px; }
+    h2::before { content: ""; width: 28px; height: 4px; border-radius: 3px; background: var(--orange); display: block; margin-bottom: 15px; }
+    h3 { font-size: 1.04rem; line-height: 1.4; margin-bottom: 10px; }
+    p { margin-bottom: 18px; }
+    .lead { font-size: 1.085rem; line-height: 1.75; }
+    .topic-list { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 25px 0 0; padding: 0; list-style: none; }
+    .topic-list li { padding: 20px 20px 16px; border: 1px solid var(--line); background: var(--white); border-radius: 11px; box-shadow: 0 2px 8px #0e323308; }
+    .topic-list p { color: var(--muted); margin: 0; font-size: .92rem; line-height: 1.6; }
+    .topic-list li::before { content: ""; display: block; width: 22px; height: 3px; background: #63b8ad; border-radius: 2px; margin-bottom: 15px; }
+    .date-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; box-shadow: var(--shadow); }
+    .date-table th, .date-table td { text-align: left; padding: 16px 19px; border-bottom: 1px solid var(--line); }
+    .date-table tr:last-child td { border-bottom: 0; }
+    .date-table th { background: var(--forest-deep); color: white; font-size: .9rem; }
+    .date-table td:last-child { font-weight: 700; white-space: nowrap; }
+    .callout { border-left: 4px solid #43a79b; background: #eff8f5; padding: 22px 24px; border-radius: 0 10px 10px 0; }
+    .callout p:last-child { margin-bottom: 0; }
+    .organizers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .person { background: white; border: 1px solid var(--line); border-radius: 10px; padding: 23px 22px; }
+    .person .affiliation { font-size: .9rem; color: var(--muted); line-height: 1.55; margin: 0; }
+    .aside { position: sticky; top: 101px; }
+    .aside-box { padding: 25px 22px; background: white; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+    .aside h2 { font-size: .95rem; font-weight: 800; margin-bottom: 16px; letter-spacing: .06em; text-transform: uppercase; }
+    .aside h2::before { display: none; }
+    .aside a { display: block; padding: 7px 0; font-size: .91rem; text-decoration: none; color: #315965; }
+    .aside a:hover { color: var(--forest); text-decoration: underline; }
+    .aside .aside-divider { height: 1px; background: var(--line); margin: 17px 0; }
+    .due { font-size: .81rem; color: var(--muted); }
+    .due strong { display: block; font-size: 1.12rem; color: var(--ink); margin-top: 4px; }
+    footer { background: #0b2530; color: #d2e0e0; padding: 34px 0; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: .9rem; }
+    footer a { color: #b8e6df; }
+    .cmt-ack { padding-top: 20px; margin-top: 22px; border-top: 1px solid #ffffff2f; font-size: .8rem; line-height: 1.6; color: #d2e0e0; }
+    .cmt-ack p { margin: 0; }
+
+    .draft { font-size: .78rem; color: #82949c; }
+    @media (max-width: 980px) { .layout { grid-template-columns: 1fr; gap: 8px; } .aside { position: static; order: -1; } .aside-box { display: none; } .motion { right: -165px; opacity: .22; } }
+    @media (max-width: 700px) { .wrap { padding-left: 19px; padding-right: 19px; } .head-inner { padding-top: 14px; padding-bottom: 13px; display: block; } .nav { gap: 12px 17px; margin-top: 9px; } .nav a { font-size: .78rem; } .hero-inner { padding: 66px 0 70px; } .hero-desc { font-size: .96rem; } .layout { padding-top: 45px; padding-bottom: 45px; } .topic-list, .organizers { grid-template-columns: 1fr; } .date-table th, .date-table td { padding: 11px 12px; font-size: .84rem; } .date-table td:last-child { white-space: normal; } section { margin-bottom: 45px; } }
+    @media print { header, .aside, .hero-actions { display: none; } .hero { background: white; color: #111; } .hero-inner { padding: 20px 0; } .motion { display:none; } .kicker, .hero-desc { color: #333; } .chip { border-color: #aaa; color: #333; } .layout { display: block; padding-top: 25px; } section { break-inside: avoid; } .topic-list li, .person { break-inside: avoid; } footer { background: white; color: #222; } }
+    .group-label { margin: 28px 0 12px; text-transform: uppercase; letter-spacing: .095em; font-size: .76rem; color: var(--forest-deep); font-weight: 800; }
+    .group-label-second { margin-top: 34px; }
+    .context-list { margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 11px; list-style: none; }
+    .context-list li { padding: 14px 16px; border-radius: 9px; background: var(--light-teal); border: 1px solid #d4e9e5; font-size: .91rem; line-height: 1.55; }
+    .scope-note, .date-note { margin-top: 17px; font-size: .9rem; color: var(--muted); }
+    .contribution-list { margin: 9px 0 20px; padding-left: 22px; }
+    .contribution-list li { padding: 0 0 8px 3px; }
+    .person-email { font-size: .86rem; margin-top: 15px; margin-bottom: 0; overflow-wrap: anywhere; }
+    .proposed-heading { margin: 27px 0 9px; font-size: 1.05rem; color: var(--ink); }
+    .proposed-heading span { font-weight: 500; color: var(--muted); font-size: .84rem; }
+    .proposed-intro { color: var(--muted); font-size: .91rem; margin: 0 0 15px; }
+    .person-pending { background: #f8fbfa; border-style: dashed; }
+    .person-status { margin: 12px 0 0; color: var(--muted); font-size: .78rem; font-style: italic; }
+    .committee-parenthetical { font-size: .63em; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+    .committee-panel { border: 1px solid var(--line); background: var(--white); border-radius: 11px; padding: 25px 27px; box-shadow: 0 2px 8px #0e323308; }
+    .committee-panel p:last-child { margin-bottom: 0; }
+    .committee-status { color: var(--forest-deep); font-size: .83rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+    .committee-panel .committee-note { color: var(--muted); font-size: .9rem; }
+
+    @media (max-width: 700px) { .context-list { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <div class="wrap head-inner">
+    <a class="wordmark" href="#top" aria-label="CD-MARTA 2027 home">CD-MARTA <small>2027</small></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#topics">Research Themes</a><a href="#dates">Dates</a><a href="#submission">Submission</a><a href="#organizers">Organizers</a><a href="#program-committee">Program Committee</a>
+    </nav>
+  </div>
+</header>
+<div id="top" class="hero">
+  <div class="wrap hero-inner">
+    <svg class="motion" viewBox="0 0 470 400" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#80cec6" stroke-width="1.35" opacity=".85">
+        <path d="M25 320 C125 245 185 338 296 177 S432 90 499 42"/>
+        <path d="M-6 290 C93 219 190 285 281 164 S415 63 488 0"/>
+        <path d="M-10 365 C130 255 192 381 319 200 S449 91 500 86"/>
+        <path d="M-20 250 C115 187 174 242 255 122 S414 15 488 -37"/>
+        <path d="M45 395 C171 310 219 406 344 242 S464 144 503 131"/>
+        <path d="M10 212 C103 170 198 211 254 86 S396 -15 449 -49"/>
+      </g>
+      <g fill="#b6f1e5"><circle cx="296" cy="177" r="6"/><circle cx="281" cy="164" r="3"/><circle cx="319" cy="200" r="4"/><circle cx="255" cy="122" r="5"/><circle cx="344" cy="242" r="3"/></g>
+      <g stroke="#f5b683" stroke-width="1" opacity=".65"><circle cx="296" cy="177" r="22"/><circle cx="296" cy="177" r="45"/><circle cx="296" cy="177" r="74"/></g>
+    </svg>
+    <div style="position:relative;z-index:1">
+      <p class="kicker">Call for Papers · IEEE FG 2027 Workshop</p>
+      <h1>CD-MARTA<br>2027</h1>
+      <p class="subtitle">Computational Dance and Movement Analysis: Research, Technologies, and Applications</p>
+      <p class="hero-desc">Bridging Computer Vision, Expressive Performance, Sports, Social Interaction, Rehabilitation, and Culturally Situated Movement.</p>
+      <div class="chips"><span class="chip">Marrakesh, Morocco</span><span class="chip">April 26 or 30, 2027 · Date TBA</span><span class="chip">In conjunction with IEEE FG 2027</span></div>
+      <div class="hero-actions"><a class="btn btn-main" href="#topics">Explore the Call for Papers <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#dates">Important Dates</a></div>
+    </div>
+  </div>
+</div>
+<div class="notice-band"><div class="wrap"><strong>Submission information:</strong> Papers will be submitted via Microsoft CMT. Detailed instructions and the submission link will be announced soon.</div></div>
+<div class="wrap layout">
+  <main id="content">
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About the Workshop</h2>
+      <p class="lead">Human movement is more than a sequence of recognizable actions. It conveys expression, interaction, coordination, and change over time, often in ways that depend on the social, cultural, or practical context in which it takes place.</p>
+      <p>Advances in face, gesture, body, and multimodal analysis make it possible to observe and characterize movement through quantitative and computational methods. Yet important questions remain: how should movement be measured and represented? How can individual and collective dynamics be studied reliably? And how can computational findings be validated and interpreted across different settings?</p>
+      <p><strong>CD-MARTA 2027 — Computational Dance and Movement Analysis: Research, Technologies, and Applications</strong> brings together researchers working on these questions across computer vision, gesture and body movement analysis, behavioral computing, multimodal sensing, movement science, and interdisciplinary application domains.</p>
+      <p>The workshop embraces movement in its many forms: dance and performing arts, sports and motor training, rehabilitation, assistive technologies, movement-based therapies, social and playful activities, and somatic, contemplative, ritual, or culturally situated practices. <strong>Dance Movement Therapy (DMT) is a distinctive motivating example, not an exclusive focus.</strong></p>
+      <p>CD-MARTA takes a broad view of the computational contribution. Alongside machine learning and automated recognition, it welcomes advances in measurement, movement descriptors, systematic analysis, experimental methods, reusable software, and scientific validation. Across all contexts, computational evidence should complement rather than replace expert observation and domain-specific interpretation.</p>
+    </section>
+    <section id="topics" aria-labelledby="topics-h">
+      <h2 id="topics-h">Topics of Interest</h2>
+      <p>We invite original contributions on computational movement research, including but not limited to the themes below. These themes are interconnected rather than separate tracks.</p>
+      <p class="group-label">Computational and methodological research</p>
+      <ul class="topic-list">
+        <li><h3>Movement acquisition, pose and gesture analysis</h3><p>Video-based and multimodal observation, pose estimation, motion capture, gesture recognition, and robust analysis in naturalistic environments.</p></li>
+        <li><h3>Tracking, identity and longitudinal analysis</h3><p>Multi-person tracking, re-identification, identity continuity under occlusion, human-in-the-loop correction, and multi-session studies.</p></li>
+        <li><h3>Movement representation and quality</h3><p>Continuous movement features and descriptors beyond predefined action classes; posture, rhythm, variability, movement quality, and temporal change.</p></li>
+        <li><h3>Interaction and group dynamics</h3><p>Coordination, synchrony, mirroring, interpersonal similarity, social interaction, group cohesion, and graph-based or temporal representations.</p></li>
+        <li><h3>Quantitative methods and domain-informed validation</h3><p>Statistical and time-series analysis, multimodal fusion, interpretable models, experimental protocols, transferability, and context-sensitive assessment.</p></li>
+        <li><h3>Reproducible tools and responsible research</h3><p>Datasets, annotation methods, benchmarks, reusable software, evaluation protocols, explainability, privacy, consent, and ethical safeguards.</p></li>
+      </ul>
+      <p class="group-label group-label-second">Movement contexts and applications</p>
+      <ul class="context-list">
+        <li>Dance, performing arts, expressive movement, improvisation, and creative practices.</li>
+        <li>Sports, motor training, skill acquisition, and movement performance.</li>
+        <li>Rehabilitation, assistive technologies, movement-based therapies, and Dance Movement Therapy.</li>
+        <li>Social, collaborative, playful, everyday, somatic, contemplative, ritual, and culturally situated movement.</li>
+      </ul>
+      <p class="scope-note">Other settings are equally welcome when the work addresses substantive computational and methodological questions relevant to IEEE FG.</p>
+    </section>
+    <section id="contributions" aria-labelledby="contributions-h">
+      <h2 id="contributions-h">Contributions and Scientific Scope</h2>
+      <p>CD-MARTA welcomes original research, methodological and application studies, and interdisciplinary investigations. Depending on the final FG 2027 workshop publication rules, suitable contributions may also include datasets, software tools, benchmarks, evaluation protocols, systematic surveys, and position papers.</p>
+      <p>We especially encourage contributions that:</p>
+      <ul class="contribution-list">
+        <li>develop interpretable movement measurements and representations beyond task-specific action recognition;</li>
+        <li>investigate individual or collective movement in naturalistic and complex settings;</li>
+        <li>assess the generalizability and context-dependent validity of computational methods across movement domains;</li>
+        <li>make research more reusable and reproducible through tools, datasets, benchmarks, and transparent evaluation;</li>
+        <li>reflect on the relationship between quantitative evidence, domain expertise, and the limits of automated inference.</li>
+      </ul>
+      <p><strong>Scientific relevance:</strong> Each submission should offer a substantive scientific or methodological contribution and a clear connection to the IEEE FG community, including gesture, pose, body movement, behavioral, interaction, or multimodal analysis. Application context alone is not sufficient.</p>
+      <p><strong>Evaluation:</strong> Submissions will be peer-reviewed according to the requirements of FG 2027. Scientific quality, novelty, methodological soundness, clarity, reproducibility, and appropriate interpretation of results will be considered. Further review and publication details will be announced when confirmed.</p>
+    </section>
+    <section id="dates" aria-labelledby="dates-h">
+      <h2 id="dates-h">Important Dates</h2>
+      <table class="date-table">
+        <thead><tr><th scope="col">Milestone</th><th scope="col">Date</th></tr></thead>
+        <tbody>
+          <tr><td>Workshop Paper Submission Deadline</td><td>January 11, 2027</td></tr>
+          <tr><td>Notification to Authors</td><td>February 12, 2027</td></tr>
+          <tr><td>Camera-ready Paper Deadline</td><td>February 26, 2027</td></tr>
+          <tr><td>Workshop Author Registration Deadline</td><td>February 26, 2027</td></tr>
+          <tr><td>CD-MARTA Workshop</td><td>April 26 or 30, 2027 (TBA)</td></tr>
+        </tbody>
+      </table>
+      <p class="date-note">Dates follow the published FG 2027 workshop schedule. The exact workshop day will be announced by the conference organizers.</p>
+    </section>
+    <section id="submission" aria-labelledby="submission-h">
+      <h2 id="submission-h">Submission Guidelines</h2>
+      <div class="callout">
+        <p>All submitted papers must follow the official <strong>IEEE FG 2027 paper format</strong>.</p>
+        <p>Papers will be submitted through the <strong>Microsoft Conference Management Toolkit (CMT)</strong><sup><a href="#cmt-acknowledgment" aria-label="See the Microsoft CMT acknowledgment">*</a></sup>. Detailed submission guidelines, including the workshop submission link and applicable manuscript requirements, will be provided soon, following confirmation of the submission arrangements by the FG 2027 Workshop Chairs.</p>
+        <p>Authors will need a Microsoft CMT account to submit their work. If needed, please refer to the <a href="https://cmt3.research.microsoft.com/docs/help/general/account-creation.html" target="_blank" rel="noopener noreferrer">official CMT account creation guide</a>. The workshop submission link is <strong>not yet available</strong>.</p>
+        <p>Please consult the <a href="https://fg2027.ieee-biometrics.org/" target="_blank" rel="noopener noreferrer">official FG 2027 conference website</a> for updates and formatting information.</p>
+      </div>
+    </section>
+    <section id="organizers" aria-labelledby="organizers-h">
+      <h2 id="organizers-h">Workshop Organizers</h2>
+      <div class="organizers">
+        <div class="person"><h3>Said Daoudagh</h3><p class="affiliation">Signals and Images Laboratory, Institute of Information Science and Technologies “Alessandro Faedo” (ISTI), National Research Council of Italy (CNR), Pisa, Italy.</p><p class="person-email"><a href="mailto:said.daoudagh@isti.cnr.it">said.daoudagh@isti.cnr.it</a></p></div>
+        <div class="person"><h3>Davide Moroni</h3><p class="affiliation">Signals and Images Laboratory, Institute of Information Science and Technologies “Alessandro Faedo” (ISTI), National Research Council of Italy (CNR), Pisa, Italy.</p><p class="person-email"><a href="mailto:davide.moroni@isti.cnr.it">davide.moroni@isti.cnr.it</a></p></div>
+        <div class="person"><h3>Antonella Monteleone</h3><p class="affiliation">Psychologist and Dance Movement Therapy professional; coordinator within the EADMT Research Working Group.</p></div>
+      </div>
+      <h3 class="proposed-heading">Invited Co-Organizer <span>(confirmation pending)</span></h3>
+      <p class="proposed-intro">Cecilia Fontanesi has been invited to join the organizing team; her participation has not yet been confirmed.</p>
+      <div class="organizers">
+        <div class="person person-pending"><h3>Cecilia Fontanesi</h3><p class="affiliation">Research expertise in movement analysis, neuroscience, dance and health, and Dance/Movement Therapy.</p><p class="person-status">Invitation sent; confirmation pending</p></div>
+      </div>
+      <p class="date-note">Invited speakers and any further changes to the organizing team will be announced after confirmation.</p>
+    </section>
+    <section id="program-committee" aria-labelledby="program-committee-h">
+      <h2 id="program-committee-h">Program Committee <span class="committee-parenthetical">(Scientific Committee)</span></h2>
+      <div class="committee-panel">
+        <p class="committee-status">To be announced</p>
+        <p>The Program Committee is currently being formed. It will bring together expertise in computer vision, face and gesture analysis, pose estimation and tracking, multimodal sensing, behavioral computing, movement science, rehabilitation, Dance Movement Therapy, and sports analysis.</p>
+        <p class="committee-note">Names and affiliations will be published as invitations are accepted. The committee will support the workshop's peer-review process in accordance with FG 2027 guidelines.</p>
+      </div>
+    </section>
+    <section id="looking-forward" aria-labelledby="forward-h">
+      <h2 id="forward-h">Toward a Shared Research Agenda</h2>
+      <p>By connecting computational research with a diversity of movement practices, CD-MARTA aims to advance reproducible methods, support domain-informed interpretation, and foster collaborations that can carry movement analysis beyond isolated datasets and application boundaries.</p>
+    </section>
+  </main>
+  <aside class="aside" aria-label="Page index and deadlines">
+    <div class="aside-box">
+      <h2>On this page</h2>
+      <a href="#about">About the Workshop</a><a href="#topics">Research Themes</a><a href="#contributions">Scientific Scope</a><a href="#dates">Important Dates</a><a href="#submission">Submission Guidelines</a><a href="#organizers">Organizers</a><a href="#program-committee">Scientific Committee</a>
+      <div class="aside-divider"></div>
+      <div class="due">Paper submission deadline<strong>January 11, 2027</strong></div>
+    </div>
+  </aside>
+</div>
+<footer><div class="wrap footer-inner"><div><strong>CD-MARTA 2027</strong><br>Computational Dance and Movement Analysis</div><div>Workshop at <a href="https://fg2027.ieee-biometrics.org/" target="_blank" rel="noopener noreferrer">IEEE FG 2027</a> · Marrakesh, Morocco</div><div class="draft">Call for Papers · Draft v0.7</div></div><div class="wrap cmt-ack" id="cmt-acknowledgment"><p>The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support.</p></div></footer>
+</body>
+</html>
