@@ -1,4 +1,4 @@
-/* CD-MARTA 2027 - optional, consent-based Umami analytics. */
+/* CD-MARTA 2027 - optional, consent-based Umami analytics v1.1. */
 (() => {
   'use strict';
   const HOST = 'cd-marta.github.io';
@@ -27,11 +27,37 @@
   }
   // Only the canonical page path and non-personal campaign labels are submitted.
   const pageUrl = '/' + (campaign.size ? '?' + campaign.toString() : '');
-  let referrer = '';
-  try {
-    const url = new URL(document.referrer);
-    if (['https:', 'http:'].includes(url.protocol)) referrer = url.origin;
-  } catch (_) { /* no referrer */ }
+  // Preserve the external referrer captured before the short-link redirect.
+  // Never send the fragment or the full referring URL to Umami.
+  function externalOrigin(value) {
+    try {
+      const ref = new URL(value);
+      if (['https:', 'http:'].includes(ref.protocol) && ref.hostname !== HOST &&
+          /^(?=.{1,253}$)[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(ref.hostname)) {
+        return ref.protocol + '//' + ref.hostname;
+      }
+    } catch (_) { /* unavailable */ }
+    return '';
+  }
+  const fragment = new URLSearchParams(original.hash.slice(1));
+  const redirected = fragment.has('cdm_ref') && campaign.size > 0;
+  let referrer = externalOrigin(document.referrer);
+  if (redirected) {
+    const captured = fragment.get('cdm_ref');
+    // Explicit unavailable must not turn the internal redirect into a referrer.
+    referrer = captured === 'unavailable' ? '' : externalOrigin(captured);
+    try {
+      const cleaned = new URL(location.href);
+      cleaned.hash = '';
+      history.replaceState(history.state, '', cleaned.href);
+    } catch (_) { /* tracking URL is still sanitized */ }
+  }
+  const arrivalData = {
+    ...Object.fromEntries(campaign),
+    original_referrer: referrer ? new URL(referrer).hostname : 'unavailable',
+    referrer_status: referrer ? 'observed' : 'unavailable',
+    arrival_method: redirected ? 'short_link' : 'direct_url'
+  };
   let choice = null, loading = false, ready = false, timer = null;
   let pageSent = false, elapsed = 0, lastTick = null;
   const observed = new Set();
@@ -52,20 +78,21 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ value, time: Date.now() })); }
     catch (_) { /* current-page choice still works */ }
   }
-  function track(name) {
+  function track(name, data) {
     if (!enabled()) return false;
     try {
       const request = window.umami.track(props => {
         const payload = { ...props, url: pageUrl, referrer };
         if (name) payload.name = name;
+        if (name && data) payload.data = data;
         return payload;
       });
       if (request && typeof request.catch === 'function') request.catch(() => {});
       return true;
     } catch (_) { return false; }
   }
-  function once(name) {
-    if (!sent.has(name) && track(name)) sent.add(name);
+  function once(name, data) {
+    if (!sent.has(name) && track(name, data)) sent.add(name);
   }
   function resetStreaks() { sectionState.forEach(s => { s.streak = 0; }); }
   function sample() {
@@ -121,6 +148,7 @@
     if (!eligible()) return;
     if (ready) {
       if (!pageSent) pageSent = track();
+      if (pageSent && campaign.size) once('campaign_arrival', arrivalData);
       startSampling();
       status.textContent = 'Optional analytics: enabled.';
       return;
